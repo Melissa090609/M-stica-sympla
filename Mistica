@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mística: A Magia através da Dança - Nar Cia de Dança e Arte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos CSS - Escuro, Transparente e Responsivo */
+        :root {
+            --cor-principal: #5bc0de; /* Azul Claro Suave (Destaque) */
+            --cor-secundaria: #f8f8ff; /* Branco Suave (para texto principal) */
+            --cor-texto-escuro: #333; /* Cor para o destaque 'highlight' */
+            --cor-fundo-card: rgba(30, 30, 30, 0.889); /* CINZA ESCURO MEIO TRANSPARENTE */
+            --cor-fundo-suave: rgba(255, 255, 255, 0.1); /* Fundo de seção leve dentro do card */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--cor-secundaria); /* Texto principal branco */
+            line-height: 1.5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            
+            /* --- Configuração da Imagem de Fundo (Manter) --- */
+            background-image: url('CARTAZ MISTICA 100X70.jpg'); /* SUBSTITUA PELA SUA IMAGEM DE FUNDO */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* -------------------------------------- */
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            height: 95vh;
+            margin: 0;
+            padding: 20px 40px;
+            background-color: var(--cor-fundo-card); /* CINZA ESCURO TRANSPARENTE */
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Área do Cabeçalho com Título de Texto */
+        .header-section {
+            flex-shrink: 0;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header-section h1 {
+            font-family: 'Montserrat', serif;
+            color: var(--cor-principal); /* Cor de destaque */
+            font-size: 2.2em;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        
+        .header-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--cor-secundaria); /* Branco */
+            font-size: 1.1em;
+            font-weight: 600;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--cor-principal);
+        }
+
+        /* Seções de Conteúdo */
+        .main-content {
+            display: flex;
+            gap: 20px;
+            flex-grow: 1;
+            align-items: stretch;
+        }
+
+        .left-column {
+            flex-basis: 60%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .right-column {
+            flex-basis: 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .content-section {
+            padding: 15px;
+            border-left: 4px solid var(--cor-fundo-suave);
+            background-color: var(--cor-fundo-suave); /* Fundo de seção leve e transparente */
+            border-radius: 5px;
+        }
+
+        .content-section p {
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            color: var(--cor-secundaria); /* Texto interno branco */
+        }
+
+        .content-section h3 {
+            color: var(--cor-principal); /* Título interno de destaque */
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--cor-principal);
+            padding-bottom: 5px;
+        }
+
+        /* Destaques (Datas, Valores) */
+        .highlight {
+            background-color: var(--cor-principal); /* Fundo de destaque azul claro */
+            color: var(--cor-texto-escuro); /* Texto escuro no destaque */
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .highlight span.valor {
+            font-size: 2em;
+            color: var(--cor-texto-escuro);
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Listas */
+        .list-group {
+            list-style: none;
+            padding: 0;
+            font-size: 0.95em;
+            color: var(--cor-secundaria); /* Texto da lista branco */
+        }
+
+        .list-group li {
+            padding: 6px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .list-group li:last-child {
+            border-bottom: none;
+        }
+
+        /* Detalhes de Local/Data */
+        .detail-item {
+            margin-top: 3px;
+            padding-left: 5px;
+            font-size: 0.9em;
+        }
+
+        .detail-item strong {
+            color: var(--cor-principal);
+            font-weight: 700;
+        }
+
+        .footer-cta {
+            flex-shrink: 0;
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid var(--cor-principal);
+        }
+
+        .footer-cta p {
+            font-size: 1em;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--cor-principal);
+        }
+        
+        /* Ícones */
+        .icon-check:before { content: "✔️"; margin-right: 5px; color: var(--cor-principal);}
+        .icon-info:before { content: "ⓘ"; margin-right: 5px; color: var(--cor-secundaria);}
+        .icon-pin:before { content: "📍"; margin-right: 5px; color: var(--cor-principal);}
+        .icon-clock:before { content: "🕒"; margin-right: 5px; color: var(--cor-principal);}
+        .icon-web:before { content: "🔗"; margin-right: 5px; color: var(--cor-principal);}
+        .icon-money:before { content: "💰"; margin-right: 5px; }
+
+        /* ======================================= */
+        /* MEDIA QUERIES PARA RESPONSIVIDADE MOBILE */
+        /* ======================================= */
+
+        @media (max-width: 800px) {
+            body {
+                overflow: auto;
+                align-items: flex-start;
+            }
+            .container {
+                width: 98%;
+                height: auto;
+                max-width: none;
+                padding: 15px;
+                margin: 10px auto;
+            }
+            
+            .main-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header-section {
+                margin-bottom: 10px;
+            }
+
+            .header-section h1 {
+                font-size: 1.8em;
+            }
+
+            .header-section h2 {
+                font-size: 1em;
+            }
+
+            .content-section {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+
+            .content-section h3 {
+                font-size: 1.05em;
+            }
+            
+            .highlight {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+            
+            .highlight span.valor {
+                font-size: 1.6em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="header-section">
+            <h1 class="icon-magic">Mística: </br>  A Magia através da Dança</h1>
+            <h2>Nar Cia de Dança e Arte</h2>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="content-section" style="flex-grow: 1;">
+                    <h3>O Espetáculo</h3>
+                    <p>A Nar Cia de Dança e Arte apresenta Mística: A Magia através da Dança”, um espetáculo que mistura ballet, dança do ventre, sapateado, hip hop, dança de salão e outras modalidades, celebrando mundos mágicos, natureza, mitos e sonhos.</p>
+                </section>
+
+                <section class="content-section">
+                    <h3>Onde Comprar</h3>
+                    <ul class="list-group">
+                        <li>
+                            <div class="icon-check"></div>
+                            <div>
+                                <strong>Bilheteria do Teatro Liberdade</strong>
+                                <div class="detail-item icon-pin">Rua São Joaquim, 129 – São Paulo/SP</div>
+                                <div class="detail-item icon-clock">De terça a sábado, das 13h às 19h.</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon-check"></div>
+                            <div>
+                                <strong>Sympla</strong>
+                                <div class="detail-item">Sujeito à taxa de conveniência.</div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+            
+            <div class="right-column">
+                <section class="content-section">
+                    <h3>Venda de Ingressos</h3>
+                    <div class="highlight">
+                      <strong><a href="https://bileto.sympla.com.br/event/113293" target="_blank">Cilque para comprar</a></strong>
+                        <div class="icon-money">Valor único: <span class="valor">R$ 60,00</span></div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h3>Informações Importantes</h3>
+                    <ul class="list-group">
+                        <li><div class="icon-info"></div>Limite de 8 ingressos por CPF.</li>
+                        <li><div class="icon-info"></div>Não há meia-entrada.</li>
+                        <li><div class="icon-info"></div>Crianças até 2 anos no colo não pagam.</li>
+                        <li><div class="icon-info"></div>A partir de 2 anos com assento, necessita ingresso.</li>
+                        <li><div class="icon-info"></div>Teatro com 900 lugares numerados.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+        
+        <footer class="footer-cta">
+            <p class="icon-magic">Venha viver essa noite mágica com a gente!</p>
+        </footer>
+    </div>
+
+</body>
+</html>
